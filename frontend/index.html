@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AI Video Background Remover</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <h1>AI Video Background Remover</h1>
+    </div>
+    <div class="topbar-actions">
+      <span id="engineBadge" class="badge">Comprobando motores...</span>
+      <select id="exportFormat" class="select-input">
+        <option value="webm_vp9">WebM VP9 (Alpha)</option>
+        <option value="mov_prores">MOV ProRes 4444 (Alpha)</option>
+        <option value="png_sequence">Secuencia PNG (RGBA)</option>
+      </select>
+      <button id="btnAutoRemoveTop" class="btn btn-primary" disabled>Eliminar fondo</button>
+      <button id="btnExport" class="btn btn-secondary" disabled>Exportar</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Panel izquierdo: herramientas -->
+    <aside class="sidebar left">
+      <section class="panel">
+        <h2>Importar vídeo</h2>
+        <label class="dropzone" for="videoInput">
+          <span>Arrastra o selecciona un vídeo</span>
+          <small>MP4, MOV, MKV, AVI, WebM</small>
+        </label>
+        <input id="videoInput" type="file" accept="video/*" hidden />
+        <div id="videoInfo" class="meta-text">Sin vídeo cargado.</div>
+        <button id="btnExtract" class="btn btn-secondary full" disabled>Extraer fotogramas</button>
+      </section>
+
+      <section class="panel">
+        <h2>Herramientas de selección</h2>
+        <div class="tool-grid">
+          <button id="toolPositive" class="btn tool active" data-mode="positive">+ Incluir objeto</button>
+          <button id="toolNegative" class="btn tool" data-mode="negative">- Excluir área</button>
+        </div>
+        <label class="meta-text" for="selectionEngine" style="display:block;margin-top:8px;">Motor de segmentación</label>
+        <select id="selectionEngine" class="select-input full">
+          <option value="grabcut">GrabCut (OpenCV local)</option>
+          <option value="sam2">SAM 2.1 (IA)</option>
+          <option value="rembg_anime">Rembg Anime (isnet-anime)</option>
+        </select>
+        <button id="btnClearPoints" class="btn btn-secondary full" style="margin-top:8px;" disabled>Limpiar puntos del frame</button>
+        <label class="toggle-row">
+          <input id="toggleMaskPreview" type="checkbox" checked />
+          <span>Vista previa de máscaras</span>
+        </label>
+      </section>
+
+      <section class="panel">
+        <h2>Pipeline IA</h2>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <button id="btnAutoRemove" class="btn btn-primary full" disabled>Eliminar fondo (Auto)</button>
+          <button id="btnTrack" class="btn btn-secondary full" disabled>Propagar máscaras (SAM 2.1)</button>
+          <button id="btnDepth" class="btn btn-secondary full" disabled>Estimar profundidad</button>
+          <button id="btnMatting" class="btn btn-secondary full" disabled>Refinar bordes (Alpha)</button>
+          <button id="btnTemporal" class="btn btn-secondary full" disabled>Estabilizar (Optical Flow)</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Progreso</h2>
+        <div class="progress-track">
+          <div id="progressBar" class="progress-fill" style="width: 0%"></div>
+        </div>
+        <div id="progressText" class="meta-text">Listo.</div>
+        <div id="pipelineResult" class="meta-text" style="margin-top:8px;display:none;"></div>
+      </section>
+    </aside>
+
+    <!-- Lienzo central -->
+    <section class="viewport">
+      <div class="canvas-wrapper" id="canvasWrapper">
+        <canvas id="frameCanvas"></canvas>
+        <canvas id="maskCanvas"></canvas>
+        <canvas id="pointsCanvas"></canvas>
+        <div id="emptyState" class="empty-state">
+          Importa un vídeo y extrae sus fotogramas para comenzar.
+        </div>
+      </div>
+
+      <div class="timeline-bar">
+        <button id="btnPrevFrame" class="btn btn-icon" disabled>&larr;</button>
+        <input id="frameSlider" type="range" min="1" max="1" value="1" disabled />
+        <button id="btnNextFrame" class="btn btn-icon" disabled>&rarr;</button>
+        <span id="frameCounter" class="mono">0 / 0</span>
+      </div>
+    </section>
+
+    <!-- Panel derecho: objetos seleccionados -->
+    <aside class="sidebar right">
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Objetos</h2>
+          <button id="btnAddObject" class="btn btn-small" disabled>+ Nuevo</button>
+        </div>
+        <ul id="objectsList" class="object-list"></ul>
+      </section>
+
+      <section class="panel">
+        <h2>Motores de IA</h2>
+        <ul id="enginesList" class="engine-list"></ul>
+      </section>
+    </aside>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/video-player.js"></script>
+  <script src="js/selection.js"></script>
+  <script src="js/timeline.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

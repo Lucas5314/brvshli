@@ -1,0 +1,34 @@
+# Core API & Server
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+python-multipart>=0.0.9
+pydantic>=2.7.0
+pydantic-settings>=2.3.0
+
+# Image & Video Processing
+opencv-python-headless>=4.9.0
+numpy>=1.26.0
+Pillow>=10.3.0
+scipy>=1.13.0
+
+# Testing
+pytest>=8.2.0
+httpx>=0.27.0
+
+# --- Motores de IA opcionales (instalar según GPU/CUDA y pesos en /models/) ---
+# PyTorch + Torchvision (incluye RAFT optical flow)
+# torch>=2.4.0
+# torchvision>=0.19.0
+#
+# SAM 2.1 (Meta Segment Anything 2.1)
+# sam2 @ git+https://github.com/facebookresearch/sam2.git
+#
+# Alpha Matting (Closed-Form / KNN / LKM)
+# pymatting>=1.1.12
+#
+# Depth Anything V2 / Video Depth Anything
+# depth-anything-v2 (clonar repo oficial o añadir al PYTHONPATH)
+# video-depth-anything (clonar repo oficial o añadir al PYTHONPATH)
+#
+# Optimización opcional ONNX Runtime
+# onnxruntime-gpu>=1.18.0  # o onnxruntime>=1.18.0 para CPU
